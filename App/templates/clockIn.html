@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card" style="padding: 20px; max-width: 500px; margin: auto;">
+    <h2>Clock In</h2>
+
+    <p>Please confirm your clock-in action.</p>
+
+    <!-- Display logged-in user -->
+    {% if current_user %}
+        <p>You are clocking in as <strong>{{ current_user.username }}</strong>.</p>
+    {% endif %}
+
+    <!-- Clock-in form -->
+    <form action="{{ url_for('staffView.clockIn') }}" method="POST">
+        <button type="submit" class="btn btn-success">
+            Clock In
+        </button>
+    </form>
+
+    <br>
+
+    <!-- Back button -->
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+</div>
+
+{% endblock %}

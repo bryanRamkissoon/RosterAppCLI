@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card">
+    <h1>Admin Dashboard</h1>
+
+    <button onclick="location.href='{{ url_for('admin_views.list_users') }}'">
+        Manage Users
+    </button>
+
+    <button onclick="location.href='{{ url_for('staff_views.create_staff_action') }}'">
+        Create Staff
+    </button>
+
+</div>
+
+{% endblock %}
